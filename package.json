@@ -1,0 +1,12 @@
+{
+  "name": "dialekt",
+  "version": "1.0.0",
+  "description": "A performance-first social platform where two speak and everyone watches.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIALEKT — Where Conversations Perform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080808; --bg2: #0e0e0e; --bg3: #141414; --border: #1e1e1e;
+      --accent: #C8F542; --accent2: #FF3D57; --text: #e0e0e0; --muted: #444;
+      --sidebar-w: 72px; --sidebar-expanded: 260px;
+    }
+    [data-theme="ash"]  { --bg:#111214;--bg2:#18191c;--bg3:#1e1f22;--border:#2a2b2e;--accent:#7B8CDE;--accent2:#E8A87C;--text:#d4d4d4; }
+    [data-theme="bone"] { --bg:#f5f0e8;--bg2:#eee8d8;--bg3:#e5ddc8;--border:#ccc4b0;--accent:#1a1a1a;--accent2:#c0392b;--text:#1a1a1a;--muted:#888; }
+    [data-theme="void"] { --bg:#000;--bg2:#050505;--bg3:#0a0a0a;--border:#111;--accent:#00FFD1;--accent2:#FF00AA;--text:#ccc;--muted:#333; }
+
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html,body{height:100%;background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;overflow:hidden;cursor:none;}
+
+    #cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s;mix-blend-mode:difference;}
+    #cursor-ring{width:36px;height:36px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .18s ease,width .2s,height .2s;opacity:.4;}
+
+    #app{display:flex;height:100vh;width:100vw;overflow:hidden;}
+
+    /* ── Sidebar ── */
+    #sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:20px 0;transition:width .35s cubic-bezier(.4,0,.2,1);overflow:hidden;position:relative;z-index:10;flex-shrink:0;}
+    #sidebar.expanded{width:var(--sidebar-expanded);align-items:flex-start;}
+    .sidebar-logo{display:flex;align-items:center;gap:12px;padding:0 20px;margin-bottom:32px;min-width:var(--sidebar-expanded);}
+    .logo-mark{width:32px;height:32px;background:var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:#000;flex-shrink:0;animation:glitch 8s infinite;}
+    .logo-text{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.15em;color:var(--text);white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .25s .1s,transform .25s .1s;}
+    #sidebar.expanded .logo-text{opacity:1;transform:translateX(0);}
+    .nav-section{width:100%;display:flex;flex-direction:column;gap:2px;padding:0 10px;flex:1;}
+    .nav-item{display:flex;align-items:center;gap:14px;padding:11px 10px;border-radius:8px;cursor:none;transition:background .15s,color .15s;white-space:nowrap;min-width:calc(var(--sidebar-expanded) - 20px);border:1px solid transparent;color:var(--muted);font-size:12px;letter-spacing:.08em;}
+    .nav-item:hover{background:var(--bg3);color:var(--text);border-color:var(--border);}
+    .nav-item.active{background:var(--bg3);color:var(--accent);border-color:var(--accent);}
+    .nav-icon{width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .nav-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+    .nav-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateX(-6px);transition:opacity .2s .08s,transform .2s .08s;}
+    #sidebar.expanded .nav-label{opacity:1;transform:translateX(0);}
+    .nav-divider{width:calc(100% - 20px);margin:10px 10px;height:1px;background:var(--border);flex-shrink:0;}
+    .nav-badge{margin-left:auto;background:var(--accent2);color:#fff;font-size:9px;padding:2px 5px;border-radius:20px;opacity:0;transition:opacity .2s .1s;}
+    #sidebar.expanded .nav-badge{opacity:1;}
+    .sidebar-toggle{width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:none;margin:0 10px 8px;transition:background .15s;flex-shrink:0;}
+    .sidebar-toggle:hover{background:var(--border);}
+    .sidebar-toggle svg{width:14px;height:14px;stroke:var(--muted);stroke-width:2;transition:transform .35s;}
+    #sidebar.expanded .sidebar-toggle svg{transform:scaleX(-1);}
+
+    /* ── Content ── */
+    #content{flex:1;overflow:hidden;display:flex;flex-direction:column;}
+    #topbar{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;flex-shrink:0;background:var(--bg);}
+    .topbar-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.15em;color:var(--text);}
+    .topbar-tag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:3px 8px;border-radius:20px;}
+    .topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+    .topbar-btn{background:none;border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;padding:6px 14px;border-radius:6px;cursor:none;transition:all .15s;text-transform:uppercase;}
+    .topbar-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .topbar-btn.primary{background:var(--accent);border-color:var(--accent);color:#000;font-weight:500;}
+    .topbar-btn.primary:hover{filter:brightness(1.1);}
+
+    /* ── Stage online indicator ── */
+    #stage-indicator{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);letter-spacing:.08em;}
+    .indicator-dot{width:7px;height:7px;border-radius:50%;background:var(--border);}
+    .indicator-dot.live{background:#00ff88;box-shadow:0 0 6px #00ff88;animation:pulse-dot 1.5s infinite;}
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+
+    /* ── Pages ── */
+    .page{display:none;flex:1;overflow-y:auto;padding:40px 48px;animation:pageIn .3s ease;}
+    .page.active{display:flex;flex-direction:column;}
+    @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── JOIN MODAL ── */
+    #join-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;}
+    .join-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px;max-width:440px;width:90%;text-align:center;animation:pageIn .4s ease;}
+    .join-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+    .join-title{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:.08em;color:var(--text);line-height:1;margin-bottom:8px;}
+    .join-sub{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:32px;letter-spacing:.04em;}
+    .join-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);outline:none;letter-spacing:.06em;margin-bottom:12px;transition:border-color .2s;text-align:center;cursor:text;}
+    .join-input:focus{border-color:var(--accent);}
+    .join-input::placeholder{color:var(--muted);}
+    .join-btn{width:100%;background:var(--accent);color:#000;border:none;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:14px;border-radius:8px;cursor:none;transition:filter .15s;}
+    .join-btn:hover{filter:brightness(1.08);}
+    .join-roles{display:flex;gap:12px;margin-top:20px;}
+    .join-role-pill{flex:1;padding:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.6;}
+    .join-role-pill strong{display:block;color:var(--text);font-size:13px;font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;margin-bottom:3px;}
+
+    /* ── HOME / STAGE PAGE ── */
+    #page-home{padding:0;position:relative;overflow:hidden;}
+    .home-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;opacity:.4;}
+    .home-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.2;pointer-events:none;}
+
+    /* Stage layout */
+    .stage-layout{display:flex;flex-direction:column;height:100%;position:relative;z-index:2;}
+    .stage-header{padding:20px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-shrink:0;}
+    .stage-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.15em;color:var(--text);}
+    .stage-speakers-bar{display:flex;gap:10px;margin-left:auto;align-items:center;}
+    .speaker-chip{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:10px;letter-spacing:.08em;color:var(--text);transition:border-color .3s;}
+    .speaker-chip.active{border-color:var(--accent);color:var(--accent);}
+    .speaker-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--border);}
+    .speaker-chip.active .dot{background:var(--accent);animation:pulse-dot 1.5s infinite;}
+
+    /* Chat area */
+    .stage-body{flex:1;display:flex;overflow:hidden;}
+    .chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+    .chat-messages{flex:1;overflow-y:auto;padding:24px 32px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;}
+
+    .msg{display:flex;flex-direction:column;gap:4px;max-width:68%;animation:msgIn .25s ease;}
+    @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    .msg.right{align-self:flex-end;align-items:flex-end;}
+    .msg.left{align-self:flex-start;}
+    .msg.system-msg{align-self:center;max-width:100%;}
+
+    .msg-meta{font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
+    .msg-bubble{padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.65;letter-spacing:.02em;}
+    .msg.left .msg-bubble{background:var(--bg3);border:1px solid var(--border);border-bottom-left-radius:3px;color:var(--text);}
+    .msg.right .msg-bubble{background:color-mix(in srgb,var(--accent) 18%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-bottom-right-radius:3px;color:var(--text);}
+    .msg.system-msg .msg-bubble{background:transparent;border:none;font-size:10px;color:var(--muted);letter-spacing:.1em;text-align:center;padding:4px 0;}
+
+    /* Input bar */
+    .chat-input-wrap{padding:16px 32px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-shrink:0;}
+    .chat-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);outline:none;letter-spacing:.03em;transition:border-color .2s;cursor:text;}
+    .chat-input:focus{border-color:var(--accent);}
+    .chat-input::placeholder{color:var(--muted);}
+    .chat-input:disabled{opacity:.3;cursor:not-allowed;}
+    .chat-send{width:44px;height:44px;background:var(--accent);border:none;border-radius:10px;cursor:none;display:flex;align-items:center;justify-content:center;transition:filter .15s;flex-shrink:0;}
+    .chat-send:hover{filter:brightness(1.1);}
+    .chat-send:disabled{opacity:.3;cursor:not-allowed;filter:none;}
+    .chat-send svg{width:18px;height:18px;stroke:#000;fill:none;stroke-width:2;stroke-linecap:round;}
+
+    .spectator-bar{background:color-mix(in srgb,var(--accent2) 8%,transparent);border-top:1px solid color-mix(in srgb,var(--accent2) 25%,transparent);padding:10px 32px;font-size:10px;letter-spacing:.12em;color:var(--accent2);text-transform:uppercase;text-align:center;flex-shrink:0;}
+
+    /* Sidebar info panel */
+    .stage-sidebar{width:240px;border-left:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:20px;flex-shrink:0;overflow-y:auto;}
+    .info-block-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+    .info-stat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:11px;color:var(--text);}
+    .info-stat span{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:.05em;}
+
+    /* Empty stage */
+    .stage-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:12px;opacity:.35;text-align:center;padding:48px;}
+    .stage-empty-icon{font-size:48px;}
+    .stage-empty-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em;}
+    .stage-empty-sub{font-size:11px;color:var(--muted);max-width:260px;line-height:1.7;}
+
+    /* ── Other pages (unchanged from before) ── */
+    .panel-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.1em;color:var(--text);margin-bottom:6px;}
+    .panel-sub{font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.7;margin-bottom:36px;max-width:480px;}
+    .placeholder-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
+    .placeholder-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s;cursor:none;position:relative;overflow:hidden;}
+    .placeholder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+    .placeholder-card:hover::before{transform:scaleX(1);}
+    .placeholder-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{width:36px;height:36px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+    .card-icon svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;}
+    .card-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.1em;color:var(--text);}
+    .card-desc{font-size:10px;color:var(--muted);line-height:1.7;letter-spacing:.04em;}
+    .card-tag{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent);padding:3px 8px;border-radius:3px;display:inline-block;width:fit-content;margin-top:auto;}
+    .settings-section{margin-bottom:40px;}
+    .settings-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+    .settings-label::after{content:'';flex:1;height:1px;background:var(--border);}
+    .theme-grid{display:flex;gap:12px;flex-wrap:wrap;}
+    .theme-swatch{width:80px;cursor:none;border-radius:8px;overflow:hidden;border:2px solid var(--border);transition:border-color .2s,transform .2s;}
+    .theme-swatch:hover,.theme-swatch.active{border-color:var(--accent);transform:scale(1.04);}
+    .swatch-preview{height:48px;display:flex;gap:3px;padding:8px;}
+    .swatch-bar{flex:1;border-radius:3px;}
+    .swatch-name{padding:6px;font-size:9px;letter-spacing:.1em;text-align:center;text-transform:uppercase;background:var(--bg3);color:var(--muted);}
+    .settings-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);gap:24px;}
+    .settings-toggle-label{font-size:12px;color:var(--text);letter-spacing:.04em;}
+    .settings-toggle-sub{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.03em;}
+    .toggle{width:40px;height:22px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;cursor:none;position:relative;flex-shrink:0;transition:background .2s;}
+    .toggle.on{background:var(--accent);border-color:var(--accent);}
+    .toggle::after{content:'';position:absolute;width:14px;height:14px;background:var(--bg);border-radius:50%;top:3px;left:3px;transition:transform .2s;}
+    .toggle.on::after{transform:translateX(18px);background:#000;}
+    .profile-hero{display:flex;align-items:center;gap:28px;padding:28px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;margin-bottom:28px;}
+    .profile-avatar-lg{width:80px;height:80px;border-radius:50%;background:var(--bg3);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);flex-shrink:0;position:relative;}
+    .profile-avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--border);animation:spin 20s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .profile-info-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.1em;color:var(--text);}
+    .profile-info-handle{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:2px;}
+    .profile-info-bio{font-size:12px;color:var(--text);line-height:1.7;margin-top:10px;opacity:.6;}
+    .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;opacity:.4;padding:60px;text-align:center;}
+    .empty-state-icon{font-size:40px;opacity:.3;}
+    .empty-state-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.1em;color:var(--text);}
+    .empty-state-sub{font-size:11px;color:var(--muted);max-width:280px;line-height:1.7;}
+    .search-bar{width:100%;max-width:480px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);outline:none;letter-spacing:.04em;margin-bottom:28px;transition:border-color .2s;cursor:text;}
+    .search-bar::placeholder{color:var(--muted);}
+    .search-bar:focus{border-color:var(--accent);}
+    .trend-item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);cursor:none;transition:padding-left .2s;}
+    .trend-item:hover{padding-left:8px;}
+    .trend-rank{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--border);width:32px;flex-shrink:0;}
+    .trend-name{font-size:13px;color:var(--text);letter-spacing:.04em;}
+    .trend-count{font-size:10px;color:var(--muted);margin-top:2px;}
+    .trend-bar{margin-left:auto;height:2px;background:var(--accent);border-radius:2px;opacity:.3;}
+
+    ::-webkit-scrollbar{width:4px;}
+    ::-webkit-scrollbar-track{background:transparent;}
+    ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+    @keyframes glitch{0%,90%,100%{clip-path:none;transform:none}92%{clip-path:inset(30% 0 50% 0);transform:translateX(-4px)}94%{clip-path:inset(60% 0 10% 0);transform:translateX(4px)}96%{clip-path:inset(10% 0 70% 0);transform:translateX(-2px)}}
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ── JOIN MODAL ── -->
+  <div id="join-modal">
+    <div class="join-box">
+      <div class="join-eyebrow">Welcome to</div>
+      <div class="join-title">DIALEKT</div>
+      <p class="join-sub">Enter your name to join. The first two users become speakers. Everyone else watches in real time.</p>
+      <input class="join-input" id="name-input" type="text" placeholder="Your name..." maxlength="24" autocomplete="off" />
+      <button class="join-btn" onclick="joinStage()">Enter the Stage →</button>
+      <div class="join-roles">
+        <div class="join-role-pill"><strong>🎙 Speaker</strong>First 2 to join. You can send messages.</div>
+        <div class="join-role-pill"><strong>👁 Spectator</strong>Watch live. Read-only — no chatting.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">D</div>
+        <span class="logo-text">DIALEKT</span>
+      </div>
+      <div class="nav-section">
+        <a class="nav-item active" onclick="showPage('home')" data-page="home">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 12L12 3l9 9"/><path d="M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg></span>
+          <span class="nav-label">Stage</span>
+        </a>
+        <a class="nav-item" onclick="showPage('profile')" data-page="profile">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span class="nav-label">User Profile</span>
+        </a>
+        <a class="nav-item" onclick="showPage('settings')" data-page="settings">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
+          <span class="nav-label">Settings</span>
+        </a>
+        <div class="nav-divider"></div>
+        <a class="nav-item" onclick="showPage('history')" data-page="history">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg></span>
+          <span class="nav-label">History</span>
+        </a>
+        <a class="nav-item" onclick="showPage('trending')" data-page="trending">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
+          <span class="nav-label">Trending</span>
+          <span class="nav-badge">LIVE</span>
+        </a>
+        <a class="nav-item" onclick="showPage('finduser')" data-page="finduser">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <span class="nav-label">Find User</span>
+        </a>
+      </div>
+      <div class="sidebar-toggle" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none"><polyline points="15 18 9 12 15 6"/></svg>
+      </div>
+    </aside>
+
+    <div id="content">
+      <!-- Topbar -->
+      <div id="topbar">
+        <span class="topbar-title" id="topbar-label">Stage</span>
+        <span class="topbar-tag" id="topbar-sub">Live</span>
+        <div id="stage-indicator">
+          <div class="indicator-dot" id="conn-dot"></div>
+          <span id="conn-label">Connecting…</span>
+        </div>
+        <div class="topbar-right">
+          <button class="topbar-btn" onclick="showPage('finduser')">Find User</button>
+          <button class="topbar-btn primary" onclick="showPage('home')">Enter Stage</button>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: HOME / STAGE ===== -->
+      <div class="page active" id="page-home">
+        <div class="home-noise"></div>
+        <div class="home-grid"></div>
+        <div class="stage-layout">
+          <div class="stage-header">
+            <div class="stage-title">LIVE STAGE</div>
+            <div class="stage-speakers-bar">
+              <div class="speaker-chip" id="chip-1"><div class="dot"></div><span id="chip-1-name">Empty</span></div>
+              <div style="font-size:10px;color:var(--muted);">vs</div>
+              <div class="speaker-chip" id="chip-2"><div class="dot"></div><span id="chip-2-name">Empty</span></div>
+            </div>
+            <div style="margin-left:16px;font-size:10px;color:var(--muted);letter-spacing:.08em;">
+              <span id="spectator-count">0</span> watching
+            </div>
+          </div>
+
+          <div class="stage-body">
+            <div class="chat-area">
+              <div class="chat-messages" id="chat-messages">
+                <div class="stage-empty" id="stage-empty">
+                  <div class="stage-empty-icon">🎙</div>
+                  <div class="stage-empty-title">Stage is Ready</div>
+                  <div class="stage-empty-sub">Waiting for speakers to begin. The first two who joined can type below.</div>
+                </div>
+              </div>
+
+              <!-- Spectator notice -->
+              <div class="spectator-bar" id="spectator-bar" style="display:none;">
+                👁 You are a spectator — watch the conversation unfold in real time
+              </div>
+
+              <!-- Input -->
+              <div class="chat-input-wrap">
+                <input class="chat-input" id="chat-input" type="text" placeholder="You are a spectator — read only" disabled maxlength="500" autocomplete="off" />
+                <button class="chat-send" id="chat-send" disabled onclick="sendMessage()">
+                  <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Info sidebar -->
+            <div class="stage-sidebar">
+              <div>
+                <div class="info-block-title">Stage Stats</div>
+                <div class="info-stat">Speakers <span id="stat-speakers">0</span></div>
+                <div class="info-stat">Watching <span id="stat-spectators">0</span></div>
+                <div class="info-stat">Messages <span id="stat-messages">0</span></div>
+              </div>
+              <div>
+                <div class="info-block-title">Your Role</div>
+                <div style="font-size:13px;color:var(--text);letter-spacing:.04em;" id="your-role-label">—</div>
+                <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.7;" id="your-role-desc">Join the stage to see your role.</div>
+              </div>
+              <div>
+                <div class="info-block-title">How It Works</div>
+                <div style="font-size:10px;color:var(--muted);line-height:1.9;letter-spacing:.03em;">
+                  First 2 users → Speakers<br>
+                  Everyone else → Spectators<br>
+                  If a speaker leaves, a spectator is promoted automatically.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: PROFILE ===== -->
+      <div class="page" id="page-profile">
+        <div class="panel-title">User Profile</div>
+        <p class="panel-sub">Your identity on DIALEKT. Your name and role are set when you join.</p>
+        <div class="profile-hero">
+          <div class="profile-avatar-lg">
+            <div class="profile-avatar-ring"></div>
+            <span id="profile-initial">?</span>
+          </div>
+          <div>
+            <div class="profile-info-name" id="profile-name">Guest</div>
+            <div class="profile-info-handle" id="profile-handle">@— · Not yet joined</div>
+            <div class="profile-info-bio">Join the stage to activate your profile. Your role (speaker or spectator) will appear once you connect.</div>
+          </div>
+        </div>
+        <div class="placeholder-grid">
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><div class="card-title">Edit Profile</div><div class="card-desc">Change display name, bio, avatar.</div><span class="card-tag">Coming Soon</span></div>
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="card-title">Reputation</div><div class="card-desc">Speaker score, spectator ratings.</div><span class="card-tag">Coming Soon</span></div>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: SETTINGS ===== -->
+      <div class="page" id="page-settings">
+        <div class="panel-title">Settings</div>
+        <p class="panel-sub">Personalize DIALEKT. Theme changes apply instantly.</p>
+        <div class="settings-section">
+          <div class="settings-label">Theme</div>
+          <div class="theme-grid">
+            <div class="theme-swatch active" onclick="setTheme('default',this)"><div class="swatch-preview" style="background:#0e0e0e"><div class="swatch-bar" style="background:#1e1e1e"></div><div class="swatch-bar" style="background:#C8F542"></div><div class="swatch-bar" style="background:#FF3D57"></div></div><div class="swatch-name">Default</div></div>
+            <div class="theme-swatch" onclick="setTheme('ash',this)"><div class="swatch-preview" style="background:#18191c"><div class="swatch-bar" style="background:#2a2b2e"></div><div class="swatch-bar" style="background:#7B8CDE"></div><div class="swatch-bar" style="background:#E8A87C"></div></div><div class="swatch-name">Ash</div></div>
+            <div class="theme-swatch" onclick="setTheme('bone',this)"><div class="swatch-preview" style="background:#f5f0e8"><div class="swatch-bar" style="background:#ccc4b0"></div><div class="swatch-bar" style="background:#1a1a1a"></div><div class="swatch-bar" style="background:#c0392b"></div></div><div class="swatch-name">Bone</div></div>
+            <div class="theme-swatch" onclick="setTheme('void',this)"><div class="swatch-preview" style="background:#000"><div class="swatch-bar" style="background:#111"></div><div class="swatch-bar" style="background:#00FFD1"></div><div class="swatch-bar" style="background:#FF00AA"></div></div><div class="swatch-name">Void</div></div>
+          </div>
+        </div>
+        <div class="settings-section">
+          <div class="settings-label">Stage Preferences</div>
+          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Spectator mode by default</div><div class="settings-toggle-sub">Join all stages as a watcher.</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Show spectator count</div><div class="settings-toggle-sub">Display number of watchers on stage.</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Sound notifications</div><div class="settings-toggle-sub">Play a soft chime on new messages.</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== PAGE: HISTORY ===== -->
+      <div class="page" id="page-history">
+        <div class="panel-title">History</div>
+        <p class="panel-sub">Past stages you've participated in or watched.</p>
+        <div class="empty-state"><div class="empty-state-icon">◎</div><div class="empty-state-title">No History Yet</div><div class="empty-state-sub">Once you join or spectate a stage, your history will appear here.</div></div>
+      </div>
+
+      <!-- ===== PAGE: TRENDING ===== -->
+      <div class="page" id="page-trending">
+        <div class="panel-title">Trending</div>
+        <p class="panel-sub">Most-watched conversations happening right now.</p>
+        <div class="trend-item"><div class="trend-rank">01</div><div><div class="trend-name">#consciousness</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:80px"></div></div>
+        <div class="trend-item"><div class="trend-rank">02</div><div><div class="trend-name">#language</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:60px"></div></div>
+        <div class="trend-item"><div class="trend-rank">03</div><div><div class="trend-name">#design</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:44px"></div></div>
+        <div class="trend-item"><div class="trend-rank">04</div><div><div class="trend-name">#open-source</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:30px"></div></div>
+        <div style="padding:20px 0;opacity:.3;font-size:11px;letter-spacing:.1em;">Live data requires active stages on the server.</div>
+      </div>
+
+      <!-- ===== PAGE: FIND USER ===== -->
+      <div class="page" id="page-finduser">
+        <div class="panel-title">Find User</div>
+        <p class="panel-sub">Search for people. Invite them to a stage or follow their conversations.</p>
+        <input class="search-bar" type="text" placeholder="Search by name or @handle..." />
+        <div class="placeholder-grid">
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="card-title">Search by Handle</div><div class="card-desc">Instant lookup once backend accounts are connected.</div><span class="card-tag">Coming Soon</span></div>
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div class="card-title">Suggested People</div><div class="card-desc">Discover speakers with similar interests.</div><span class="card-tag">Coming Soon</span></div>
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="card-title">Send Stage Invite</div><div class="card-desc">Invite a user to join your stage as co-speaker.</div><span class="card-tag">Coming Soon</span></div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /app -->
+
+  <script>
+    // ── Cursor ────────────────────────────────────
+    const cur = document.getElementById('cursor');
+    const ring = document.getElementById('cursor-ring');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+    (function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
+    document.querySelectorAll('button,a,.nav-item,.placeholder-card,.theme-swatch,.trend-item,.toggle,.sidebar-toggle,.topbar-btn,.join-btn,.chat-send').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{ cur.style.width='20px'; cur.style.height='20px'; ring.style.width='56px'; ring.style.height='56px'; });
+      el.addEventListener('mouseleave',()=>{ cur.style.width='12px'; cur.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; });
+    });
+
+    // ── Sidebar ───────────────────────────────────
+    const sidebar = document.getElementById('sidebar');
+    function toggleSidebar(){ sidebar.classList.toggle('expanded'); }
+
+    // ── Pages ─────────────────────────────────────
+    const pageMeta = { home:{label:'Stage',sub:'Live'}, profile:{label:'Profile',sub:'Your Identity'}, settings:{label:'Settings',sub:'Themes & Preferences'}, history:{label:'History',sub:'Past Stages'}, trending:{label:'Trending',sub:'Live Activity'}, finduser:{label:'Find User',sub:'Discover People'} };
+    function showPage(name){
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      document.getElementById('page-'+name)?.classList.add('active');
+      document.querySelector(`.nav-item[data-page="${name}"]`)?.classList.add('active');
+      const m=pageMeta[name]||{};
+      document.getElementById('topbar-label').textContent=m.label||name;
+      document.getElementById('topbar-sub').textContent=m.sub||'';
+    }
+
+    // ── Themes ────────────────────────────────────
+    function setTheme(name,el){
+      document.documentElement.removeAttribute('data-theme');
+      if(name!=='default') document.documentElement.setAttribute('data-theme',name);
+      document.querySelectorAll('.theme-swatch').forEach(s=>s.classList.remove('active'));
+      el.classList.add('active');
+      localStorage.setItem('dialekt-theme',name);
+    }
+    const saved=localStorage.getItem('dialekt-theme');
+    if(saved&&saved!=='default'){ document.documentElement.setAttribute('data-theme',saved); const s=document.querySelector(`.theme-swatch[onclick*="${saved}"]`); if(s){ document.querySelectorAll('.theme-swatch').forEach(x=>x.classList.remove('active')); s.classList.add('active'); } }
+
+    // ── Enter key on join ─────────────────────────
+    document.getElementById('name-input').addEventListener('keydown', e => { if(e.key==='Enter') joinStage(); });
+    document.getElementById('chat-input').addEventListener('keydown', e => { if(e.key==='Enter') sendMessage(); });
+
+    // ────────────────────────────────────────────────
+    //  WEBSOCKET — DIALEKT CORE
+    // ────────────────────────────────────────────────
+    let ws = null;
+    let myName = '';
+    let myRole = '';
+    let myId   = null;
+    let msgCount = 0;
+
+    function joinStage(){
+      const nameVal = document.getElementById('name-input').value.trim();
+      if(!nameVal){ document.getElementById('name-input').focus(); return; }
+      myName = nameVal;
+
+      // Connect WebSocket
+      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+      ws = new WebSocket(`${proto}://${location.host}`);
+
+      ws.onopen = () => {
+        ws.send(JSON.stringify({ type:'join', name: myName }));
+      };
+
+      ws.onmessage = (event) => {
+        const data = JSON.parse(event.data);
+        handleMessage(data);
+      };
+
+      ws.onclose = () => {
+        setConnStatus(false);
+        appendSystem('⚠ Disconnected from server. Refresh to reconnect.');
+      };
+
+      ws.onerror = () => {
+        setConnStatus(false);
+      };
+    }
+
+    function handleMessage(data){
+      switch(data.type){
+
+        case 'joined':
+        case 'promoted':
+          myRole = data.role;
+          myId   = data.id;
+          // Hide modal
+          document.getElementById('join-modal').style.display = 'none';
+          setConnStatus(true);
+          updateRoleUI();
+          appendSystem(data.message);
+          break;
+
+        case 'stage_info':
+          updateStageInfo(data);
+          break;
+
+        case 'message':
+          appendMessage(data);
+          msgCount++;
+          document.getElementById('stat-messages').textContent = msgCount;
+          break;
+
+        case 'system':
+          appendSystem(data.text);
+          break;
+
+        case 'error':
+          appendSystem('⚠ '+data.text);
+          break;
+      }
+    }
+
+    function setConnStatus(live){
+      const dot   = document.getElementById('conn-dot');
+      const label = document.getElementById('conn-label');
+      if(live){ dot.classList.add('live'); label.textContent='Connected'; }
+      else     { dot.classList.remove('live'); label.textContent='Disconnected'; }
+    }
+
+    function updateRoleUI(){
+      const isSpeaker = myRole === 'speaker';
+      const input = document.getElementById('chat-input');
+      const send  = document.getElementById('chat-send');
+      const bar   = document.getElementById('spectator-bar');
+
+      input.disabled = !isSpeaker;
+      send.disabled  = !isSpeaker;
+      input.placeholder = isSpeaker ? 'Say something…' : 'You are a spectator — read only';
+      bar.style.display = isSpeaker ? 'none' : 'block';
+
+      document.getElementById('your-role-label').textContent = isSpeaker ? '🎙 Speaker' : '👁 Spectator';
+      document.getElementById('your-role-desc').textContent  = isSpeaker
+        ? 'You are on stage. Type and hit Enter to speak.'
+        : 'You are watching. If a speaker leaves, you may be promoted.';
+
+      // Update profile page
+      document.getElementById('profile-name').textContent   = myName;
+      document.getElementById('profile-handle').textContent = `@${myName.toLowerCase().replace(/\s+/g,'_')} · ${isSpeaker ? 'Speaker' : 'Spectator'}`;
+      document.getElementById('profile-initial').textContent = myName[0].toUpperCase();
+    }
+
+    function updateStageInfo(data){
+      // Speaker chips
+      const speakers = data.speakers || [];
+      const s1 = speakers[0];
+      const s2 = speakers[1];
+      const chip1 = document.getElementById('chip-1');
+      const chip2 = document.getElementById('chip-2');
+      document.getElementById('chip-1-name').textContent = s1 ? s1.name : 'Empty';
+      document.getElementById('chip-2-name').textContent = s2 ? s2.name : 'Empty';
+      chip1.classList.toggle('active', !!s1);
+      chip2.classList.toggle('active', !!s2);
+
+      // Stats
+      document.getElementById('stat-speakers').textContent   = data.speakerCount   || 0;
+      document.getElementById('stat-spectators').textContent = data.spectatorCount || 0;
+      document.getElementById('spectator-count').textContent = data.spectatorCount || 0;
+
+      // Load history
+      if(data.history && data.history.length > 0){
+        document.getElementById('stage-empty').style.display = 'none';
+        data.history.forEach(m => appendMessage(m, true));
+        msgCount = data.history.length;
+        document.getElementById('stat-messages').textContent = msgCount;
+      }
+    }
+
+    function appendMessage(data, noScroll=false){
+      document.getElementById('stage-empty').style.display = 'none';
+      const container = document.getElementById('chat-messages');
+      const isMe = data.id === myId;
+      const div = document.createElement('div');
+      div.className = `msg ${isMe ? 'right' : 'left'}`;
+      div.innerHTML = `
+        <div class="msg-meta">${data.from} · ${data.time}</div>
+        <div class="msg-bubble">${escHtml(data.text)}</div>
+      `;
+      container.appendChild(div);
+      if(!noScroll) container.scrollTop = container.scrollHeight;
+    }
+
+    function appendSystem(text){
+      const container = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'msg system-msg';
+      div.innerHTML = `<div class="msg-bubble">${escHtml(text)}</div>`;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendMessage(){
+      const input = document.getElementById('chat-input');
+      const text  = input.value.trim();
+      if(!text || !ws || myRole !== 'speaker') return;
+      ws.send(JSON.stringify({ type:'message', text }));
+      input.value = '';
+    }
+
+    function escHtml(str){
+      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    // Keep-alive ping every 25s
+    setInterval(()=>{ if(ws && ws.readyState===1) ws.send(JSON.stringify({type:'ping'})); }, 25000);
+  </script>
+</body>
+</html>
