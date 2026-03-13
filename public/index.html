@@ -7,13 +7,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080808; --bg2: #0e0e0e; --bg3: #141414; --border: #1e1e1e;
-      --accent: #C8F542; --accent2: #FF3D57; --text: #e0e0e0; --muted: #444;
-      --sidebar-w: 72px; --sidebar-expanded: 260px;
+      --bg:#080808;--bg2:#0e0e0e;--bg3:#141414;--border:#1e1e1e;
+      --accent:#C8F542;--accent2:#FF3D57;--text:#e0e0e0;--muted:#444;
+      --sidebar-w:72px;--sidebar-expanded:260px;
     }
-    [data-theme="ash"]  { --bg:#111214;--bg2:#18191c;--bg3:#1e1f22;--border:#2a2b2e;--accent:#7B8CDE;--accent2:#E8A87C;--text:#d4d4d4; }
-    [data-theme="bone"] { --bg:#f5f0e8;--bg2:#eee8d8;--bg3:#e5ddc8;--border:#ccc4b0;--accent:#1a1a1a;--accent2:#c0392b;--text:#1a1a1a;--muted:#888; }
-    [data-theme="void"] { --bg:#000;--bg2:#050505;--bg3:#0a0a0a;--border:#111;--accent:#00FFD1;--accent2:#FF00AA;--text:#ccc;--muted:#333; }
+    [data-theme="ash"]  {--bg:#111214;--bg2:#18191c;--bg3:#1e1f22;--border:#2a2b2e;--accent:#7B8CDE;--accent2:#E8A87C;--text:#d4d4d4;}
+    [data-theme="bone"] {--bg:#f5f0e8;--bg2:#eee8d8;--bg3:#e5ddc8;--border:#ccc4b0;--accent:#1a1a1a;--accent2:#c0392b;--text:#1a1a1a;--muted:#888;}
+    [data-theme="void"] {--bg:#000;--bg2:#050505;--bg3:#0a0a0a;--border:#111;--accent:#00FFD1;--accent2:#FF00AA;--text:#ccc;--muted:#333;}
 
     *{margin:0;padding:0;box-sizing:border-box;}
     html,body{height:100%;background:var(--bg);color:var(--text);font-family:'IBM Plex Mono',monospace;overflow:hidden;cursor:none;}
@@ -23,7 +23,7 @@
 
     #app{display:flex;height:100vh;width:100vw;overflow:hidden;}
 
-    /* ── Sidebar ── */
+    /* Sidebar */
     #sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:20px 0;transition:width .35s cubic-bezier(.4,0,.2,1);overflow:hidden;position:relative;z-index:10;flex-shrink:0;}
     #sidebar.expanded{width:var(--sidebar-expanded);align-items:flex-start;}
     .sidebar-logo{display:flex;align-items:center;gap:12px;padding:0 20px;margin-bottom:32px;min-width:var(--sidebar-expanded);}
@@ -46,7 +46,7 @@
     .sidebar-toggle svg{width:14px;height:14px;stroke:var(--muted);stroke-width:2;transition:transform .35s;}
     #sidebar.expanded .sidebar-toggle svg{transform:scaleX(-1);}
 
-    /* ── Content ── */
+    /* Content */
     #content{flex:1;overflow:hidden;display:flex;flex-direction:column;}
     #topbar{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 28px;gap:16px;flex-shrink:0;background:var(--bg);}
     .topbar-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.15em;color:var(--text);}
@@ -55,94 +55,121 @@
     .topbar-btn{background:none;border:1px solid var(--border);color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;padding:6px 14px;border-radius:6px;cursor:none;transition:all .15s;text-transform:uppercase;}
     .topbar-btn:hover{border-color:var(--accent);color:var(--accent);}
     .topbar-btn.primary{background:var(--accent);border-color:var(--accent);color:#000;font-weight:500;}
-    .topbar-btn.primary:hover{filter:brightness(1.1);}
-
-    /* ── Stage online indicator ── */
     #stage-indicator{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted);letter-spacing:.08em;}
     .indicator-dot{width:7px;height:7px;border-radius:50%;background:var(--border);}
     .indicator-dot.live{background:#00ff88;box-shadow:0 0 6px #00ff88;animation:pulse-dot 1.5s infinite;}
     @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
 
-    /* ── Pages ── */
+    /* Pages */
     .page{display:none;flex:1;overflow-y:auto;padding:40px 48px;animation:pageIn .3s ease;}
     .page.active{display:flex;flex-direction:column;}
     @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-    /* ── JOIN MODAL ── */
-    #join-modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;}
-    .join-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px;max-width:440px;width:90%;text-align:center;animation:pageIn .4s ease;}
+    /* JOIN MODAL */
+    #join-modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);z-index:1000;display:flex;align-items:center;justify-content:center;}
+    .join-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:48px;max-width:460px;width:90%;text-align:center;animation:pageIn .4s ease;}
     .join-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
-    .join-title{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:.08em;color:var(--text);line-height:1;margin-bottom:8px;}
-    .join-sub{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:32px;letter-spacing:.04em;}
-    .join-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);outline:none;letter-spacing:.06em;margin-bottom:12px;transition:border-color .2s;text-align:center;cursor:text;}
+    .join-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:.08em;color:var(--text);line-height:1;margin-bottom:8px;}
+    .join-sub{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:28px;letter-spacing:.04em;}
+    .join-input{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--text);outline:none;letter-spacing:.06em;margin-bottom:8px;transition:border-color .2s;text-align:center;cursor:text;}
     .join-input:focus{border-color:var(--accent);}
     .join-input::placeholder{color:var(--muted);}
+    .join-returning{font-size:10px;color:var(--muted);margin-bottom:16px;letter-spacing:.05em;min-height:16px;}
+    .join-returning span{color:var(--accent);}
     .join-btn{width:100%;background:var(--accent);color:#000;border:none;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:14px;border-radius:8px;cursor:none;transition:filter .15s;}
     .join-btn:hover{filter:brightness(1.08);}
     .join-roles{display:flex;gap:12px;margin-top:20px;}
     .join-role-pill{flex:1;padding:10px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.6;}
     .join-role-pill strong{display:block;color:var(--text);font-size:13px;font-family:'Bebas Neue',sans-serif;letter-spacing:.1em;margin-bottom:3px;}
 
-    /* ── HOME / STAGE PAGE ── */
+    /* Stage page */
     #page-home{padding:0;position:relative;overflow:hidden;}
-    .home-noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;opacity:.4;}
-    .home-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.2;pointer-events:none;}
-
-    /* Stage layout */
+    .home-noise{position:absolute;inset:0;opacity:.3;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");}
+    .home-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:80px 80px;opacity:.15;pointer-events:none;}
     .stage-layout{display:flex;flex-direction:column;height:100%;position:relative;z-index:2;}
-    .stage-header{padding:20px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-shrink:0;}
-    .stage-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.15em;color:var(--text);}
-    .stage-speakers-bar{display:flex;gap:10px;margin-left:auto;align-items:center;}
-    .speaker-chip{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:10px;letter-spacing:.08em;color:var(--text);transition:border-color .3s;}
+    .stage-header{padding:16px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;flex-shrink:0;flex-wrap:wrap;}
+    .stage-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.15em;color:var(--text);}
+    .stage-speakers-bar{display:flex;gap:10px;align-items:center;}
+    .speaker-chip{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:10px;letter-spacing:.06em;color:var(--text);transition:border-color .3s;}
     .speaker-chip.active{border-color:var(--accent);color:var(--accent);}
-    .speaker-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--border);}
+    .speaker-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--border);flex-shrink:0;}
     .speaker-chip.active .dot{background:var(--accent);animation:pulse-dot 1.5s infinite;}
+    .speaker-rep{font-size:9px;color:var(--muted);margin-left:2px;}
 
-    /* Chat area */
+    /* Voting panel */
+    #voting-panel{background:color-mix(in srgb,var(--accent) 6%,transparent);border-bottom:1px solid color-mix(in srgb,var(--accent) 20%,transparent);padding:12px 28px;display:none;align-items:center;gap:16px;flex-wrap:wrap;flex-shrink:0;}
+    #voting-panel.open{display:flex;}
+    .vote-label{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);}
+    .vote-btn{padding:7px 18px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:none;transition:all .15s;letter-spacing:.06em;}
+    .vote-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .vote-btn:disabled{opacity:.3;cursor:not-allowed;}
+    .vote-btn.voted{background:var(--accent);border-color:var(--accent);color:#000;}
+    .vote-count{font-size:11px;color:var(--muted);letter-spacing:.05em;}
+    .end-debate-btn{margin-left:auto;padding:6px 16px;background:var(--accent2);border:none;border-radius:6px;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:none;transition:filter .15s;}
+    .end-debate-btn:hover{filter:brightness(1.1);}
+
+    /* Chat */
     .stage-body{flex:1;display:flex;overflow:hidden;}
     .chat-area{flex:1;display:flex;flex-direction:column;overflow:hidden;}
-    .chat-messages{flex:1;overflow-y:auto;padding:24px 32px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth;}
-
+    .chat-messages{flex:1;overflow-y:auto;padding:20px 28px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth;}
     .msg{display:flex;flex-direction:column;gap:4px;max-width:68%;animation:msgIn .25s ease;}
     @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
     .msg.right{align-self:flex-end;align-items:flex-end;}
     .msg.left{align-self:flex-start;}
     .msg.system-msg{align-self:center;max-width:100%;}
-
     .msg-meta{font-size:9px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;}
-    .msg-bubble{padding:12px 16px;border-radius:12px;font-size:13px;line-height:1.65;letter-spacing:.02em;}
+    .msg-bubble{padding:11px 15px;border-radius:12px;font-size:13px;line-height:1.65;letter-spacing:.02em;}
     .msg.left .msg-bubble{background:var(--bg3);border:1px solid var(--border);border-bottom-left-radius:3px;color:var(--text);}
-    .msg.right .msg-bubble{background:color-mix(in srgb,var(--accent) 18%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-bottom-right-radius:3px;color:var(--text);}
-    .msg.system-msg .msg-bubble{background:transparent;border:none;font-size:10px;color:var(--muted);letter-spacing:.1em;text-align:center;padding:4px 0;}
-
-    /* Input bar */
-    .chat-input-wrap{padding:16px 32px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-shrink:0;}
-    .chat-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);outline:none;letter-spacing:.03em;transition:border-color .2s;cursor:text;}
+    .msg.right .msg-bubble{background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-bottom-right-radius:3px;color:var(--text);}
+    .msg.system-msg .msg-bubble{background:transparent;border:none;font-size:10px;color:var(--muted);letter-spacing:.1em;text-align:center;padding:3px 0;}
+    .chat-input-wrap{padding:14px 28px;border-top:1px solid var(--border);display:flex;gap:10px;align-items:center;flex-shrink:0;}
+    .chat-input{flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:11px 15px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--text);outline:none;letter-spacing:.03em;transition:border-color .2s;cursor:text;}
     .chat-input:focus{border-color:var(--accent);}
     .chat-input::placeholder{color:var(--muted);}
-    .chat-input:disabled{opacity:.3;cursor:not-allowed;}
-    .chat-send{width:44px;height:44px;background:var(--accent);border:none;border-radius:10px;cursor:none;display:flex;align-items:center;justify-content:center;transition:filter .15s;flex-shrink:0;}
+    .chat-input:disabled{opacity:.3;}
+    .chat-send{width:42px;height:42px;background:var(--accent);border:none;border-radius:10px;cursor:none;display:flex;align-items:center;justify-content:center;transition:filter .15s;flex-shrink:0;}
     .chat-send:hover{filter:brightness(1.1);}
-    .chat-send:disabled{opacity:.3;cursor:not-allowed;filter:none;}
-    .chat-send svg{width:18px;height:18px;stroke:#000;fill:none;stroke-width:2;stroke-linecap:round;}
+    .chat-send:disabled{opacity:.3;}
+    .chat-send svg{width:16px;height:16px;stroke:#000;fill:none;stroke-width:2;stroke-linecap:round;}
+    .spectator-bar{background:color-mix(in srgb,var(--accent2) 8%,transparent);border-top:1px solid color-mix(in srgb,var(--accent2) 20%,transparent);padding:8px 28px;font-size:10px;letter-spacing:.12em;color:var(--accent2);text-transform:uppercase;text-align:center;flex-shrink:0;display:none;}
 
-    .spectator-bar{background:color-mix(in srgb,var(--accent2) 8%,transparent);border-top:1px solid color-mix(in srgb,var(--accent2) 25%,transparent);padding:10px 32px;font-size:10px;letter-spacing:.12em;color:var(--accent2);text-transform:uppercase;text-align:center;flex-shrink:0;}
-
-    /* Sidebar info panel */
-    .stage-sidebar{width:240px;border-left:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:20px;flex-shrink:0;overflow-y:auto;}
+    /* Stage sidebar */
+    .stage-sidebar{width:220px;border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:18px;flex-shrink:0;overflow-y:auto;}
     .info-block-title{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
-    .info-stat{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:11px;color:var(--text);}
-    .info-stat span{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:.05em;}
+    .info-stat{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:11px;color:var(--text);}
+    .info-stat span{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--accent);letter-spacing:.05em;}
 
-    /* Empty stage */
-    .stage-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:12px;opacity:.35;text-align:center;padding:48px;}
-    .stage-empty-icon{font-size:48px;}
-    .stage-empty-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.1em;}
-    .stage-empty-sub{font-size:11px;color:var(--muted);max-width:260px;line-height:1.7;}
+    /* Vote bar visual */
+    .vote-bar-wrap{margin-top:4px;}
+    .vote-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+    .vote-bar-name{font-size:10px;color:var(--text);width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .vote-bar-track{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+    .vote-bar-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease;}
+    .vote-bar-num{font-size:10px;color:var(--muted);width:16px;text-align:right;}
 
-    /* ── Other pages (unchanged from before) ── */
+    /* Profile page */
+    .profile-hero{display:flex;align-items:center;gap:24px;padding:24px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;margin-bottom:24px;}
+    .profile-avatar-lg{width:80px;height:80px;border-radius:50%;background:var(--bg3);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);flex-shrink:0;position:relative;}
+    .profile-avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--border);animation:spin 20s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .profile-info-name{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.1em;color:var(--text);}
+    .profile-info-handle{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:2px;}
+    .profile-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+    .profile-stat-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+    .profile-stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);letter-spacing:.05em;display:block;}
+    .profile-stat-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+    /* Leaderboard */
+    .lb-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);}
+    .lb-rank{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--border);width:36px;flex-shrink:0;}
+    .lb-rank.top{color:var(--accent);}
+    .lb-name{font-size:13px;color:var(--text);flex:1;}
+    .lb-rep{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:.05em;}
+    .lb-wins{font-size:10px;color:var(--muted);margin-top:1px;}
+
+    /* Generic */
     .panel-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.1em;color:var(--text);margin-bottom:6px;}
-    .panel-sub{font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.7;margin-bottom:36px;max-width:480px;}
+    .panel-sub{font-size:11px;color:var(--muted);letter-spacing:.06em;line-height:1.7;margin-bottom:32px;max-width:480px;}
     .placeholder-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));}
     .placeholder-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s;cursor:none;position:relative;overflow:hidden;}
     .placeholder-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
@@ -169,54 +196,55 @@
     .toggle.on{background:var(--accent);border-color:var(--accent);}
     .toggle::after{content:'';position:absolute;width:14px;height:14px;background:var(--bg);border-radius:50%;top:3px;left:3px;transition:transform .2s;}
     .toggle.on::after{transform:translateX(18px);background:#000;}
-    .profile-hero{display:flex;align-items:center;gap:28px;padding:28px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;margin-bottom:28px;}
-    .profile-avatar-lg{width:80px;height:80px;border-radius:50%;background:var(--bg3);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);flex-shrink:0;position:relative;}
-    .profile-avatar-ring{position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--border);animation:spin 20s linear infinite;}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .profile-info-name{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:.1em;color:var(--text);}
-    .profile-info-handle{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:2px;}
-    .profile-info-bio{font-size:12px;color:var(--text);line-height:1.7;margin-top:10px;opacity:.6;}
     .empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;gap:14px;opacity:.4;padding:60px;text-align:center;}
     .empty-state-icon{font-size:40px;opacity:.3;}
     .empty-state-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.1em;color:var(--text);}
     .empty-state-sub{font-size:11px;color:var(--muted);max-width:280px;line-height:1.7;}
     .search-bar{width:100%;max-width:480px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);outline:none;letter-spacing:.04em;margin-bottom:28px;transition:border-color .2s;cursor:text;}
-    .search-bar::placeholder{color:var(--muted);}
     .search-bar:focus{border-color:var(--accent);}
+    .search-bar::placeholder{color:var(--muted);}
     .trend-item{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--border);cursor:none;transition:padding-left .2s;}
     .trend-item:hover{padding-left:8px;}
     .trend-rank{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--border);width:32px;flex-shrink:0;}
     .trend-name{font-size:13px;color:var(--text);letter-spacing:.04em;}
     .trend-count{font-size:10px;color:var(--muted);margin-top:2px;}
     .trend-bar{margin-left:auto;height:2px;background:var(--accent);border-radius:2px;opacity:.3;}
-
     ::-webkit-scrollbar{width:4px;}
     ::-webkit-scrollbar-track{background:transparent;}
     ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
     @keyframes glitch{0%,90%,100%{clip-path:none;transform:none}92%{clip-path:inset(30% 0 50% 0);transform:translateX(-4px)}94%{clip-path:inset(60% 0 10% 0);transform:translateX(4px)}96%{clip-path:inset(10% 0 70% 0);transform:translateX(-2px)}}
+
+    /* Toast */
+    #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 20px;font-size:11px;letter-spacing:.08em;color:var(--text);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:5000;white-space:nowrap;}
+    #toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+    /* Winner banner */
+    #winner-banner{display:none;position:fixed;top:80px;left:50%;transform:translateX(-50%);background:var(--accent);color:#000;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.15em;padding:14px 36px;border-radius:8px;z-index:4000;animation:pageIn .4s ease;}
   </style>
 </head>
 <body>
   <div id="cursor"></div>
   <div id="cursor-ring"></div>
+  <div id="toast"></div>
+  <div id="winner-banner"></div>
 
-  <!-- ── JOIN MODAL ── -->
+  <!-- JOIN MODAL -->
   <div id="join-modal">
     <div class="join-box">
       <div class="join-eyebrow">Welcome to</div>
       <div class="join-title">DIALEKT</div>
-      <p class="join-sub">Enter your name to join. The first two users become speakers. Everyone else watches in real time.</p>
-      <input class="join-input" id="name-input" type="text" placeholder="Your name..." maxlength="24" autocomplete="off" />
+      <p class="join-sub">Enter your username. It's permanent — your reputation follows you across every debate.</p>
+      <input class="join-input" id="name-input" type="text" placeholder="Your username..." maxlength="24" autocomplete="off" />
+      <div class="join-returning" id="returning-msg"></div>
       <button class="join-btn" onclick="joinStage()">Enter the Stage →</button>
       <div class="join-roles">
-        <div class="join-role-pill"><strong>🎙 Speaker</strong>First 2 to join. You can send messages.</div>
-        <div class="join-role-pill"><strong>👁 Spectator</strong>Watch live. Read-only — no chatting.</div>
+        <div class="join-role-pill"><strong>🎙 Speaker</strong>First 2 to join. Chat & debate live.</div>
+        <div class="join-role-pill"><strong>👁 Spectator</strong>Watch live & vote for your favourite.</div>
       </div>
     </div>
   </div>
 
   <div id="app">
-    <!-- Sidebar -->
     <aside id="sidebar">
       <div class="sidebar-logo">
         <div class="logo-mark">D</div>
@@ -229,7 +257,12 @@
         </a>
         <a class="nav-item" onclick="showPage('profile')" data-page="profile">
           <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
-          <span class="nav-label">User Profile</span>
+          <span class="nav-label">My Profile</span>
+        </a>
+        <a class="nav-item" onclick="showPage('leaderboard')" data-page="leaderboard">
+          <span class="nav-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+          <span class="nav-label">Leaderboard</span>
+          <span class="nav-badge">NEW</span>
         </a>
         <a class="nav-item" onclick="showPage('settings')" data-page="settings">
           <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></span>
@@ -243,7 +276,6 @@
         <a class="nav-item" onclick="showPage('trending')" data-page="trending">
           <span class="nav-icon"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span>
           <span class="nav-label">Trending</span>
-          <span class="nav-badge">LIVE</span>
         </a>
         <a class="nav-item" onclick="showPage('finduser')" data-page="finduser">
           <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
@@ -256,7 +288,6 @@
     </aside>
 
     <div id="content">
-      <!-- Topbar -->
       <div id="topbar">
         <span class="topbar-title" id="topbar-label">Stage</span>
         <span class="topbar-tag" id="topbar-sub">Live</span>
@@ -265,53 +296,62 @@
           <span id="conn-label">Connecting…</span>
         </div>
         <div class="topbar-right">
-          <button class="topbar-btn" onclick="showPage('finduser')">Find User</button>
           <button class="topbar-btn primary" onclick="showPage('home')">Enter Stage</button>
         </div>
       </div>
 
-      <!-- ===== PAGE: HOME / STAGE ===== -->
+      <!-- STAGE PAGE -->
       <div class="page active" id="page-home">
         <div class="home-noise"></div>
         <div class="home-grid"></div>
         <div class="stage-layout">
+
           <div class="stage-header">
             <div class="stage-title">LIVE STAGE</div>
             <div class="stage-speakers-bar">
-              <div class="speaker-chip" id="chip-1"><div class="dot"></div><span id="chip-1-name">Empty</span></div>
-              <div style="font-size:10px;color:var(--muted);">vs</div>
-              <div class="speaker-chip" id="chip-2"><div class="dot"></div><span id="chip-2-name">Empty</span></div>
+              <div class="speaker-chip" id="chip-1">
+                <div class="dot"></div>
+                <span id="chip-1-name">Empty</span>
+                <span class="speaker-rep" id="chip-1-rep"></span>
+              </div>
+              <div style="font-size:10px;color:var(--muted)">vs</div>
+              <div class="speaker-chip" id="chip-2">
+                <div class="dot"></div>
+                <span id="chip-2-name">Empty</span>
+                <span class="speaker-rep" id="chip-2-rep"></span>
+              </div>
             </div>
-            <div style="margin-left:16px;font-size:10px;color:var(--muted);letter-spacing:.08em;">
+            <div style="margin-left:12px;font-size:10px;color:var(--muted);letter-spacing:.08em;">
               <span id="spectator-count">0</span> watching
             </div>
+          </div>
+
+          <!-- Voting panel -->
+          <div id="voting-panel">
+            <span class="vote-label">🗳 Vote for:</span>
+            <div id="vote-buttons"></div>
+            <span class="vote-count" id="vote-count-display"></span>
+            <button class="end-debate-btn" id="end-debate-btn" style="display:none" onclick="endDebate()">End Debate & Tally</button>
           </div>
 
           <div class="stage-body">
             <div class="chat-area">
               <div class="chat-messages" id="chat-messages">
-                <div class="stage-empty" id="stage-empty">
-                  <div class="stage-empty-icon">🎙</div>
-                  <div class="stage-empty-title">Stage is Ready</div>
-                  <div class="stage-empty-sub">Waiting for speakers to begin. The first two who joined can type below.</div>
+                <div class="empty-state" id="stage-empty">
+                  <div class="empty-state-icon">🎙</div>
+                  <div class="empty-state-title">Stage is Ready</div>
+                  <div class="empty-state-sub">Waiting for speakers. After 3 messages, spectators can vote.</div>
                 </div>
               </div>
-
-              <!-- Spectator notice -->
-              <div class="spectator-bar" id="spectator-bar" style="display:none;">
-                👁 You are a spectator — watch the conversation unfold in real time
-              </div>
-
-              <!-- Input -->
+              <div class="spectator-bar" id="spectator-bar">👁 You are a spectator — watch & vote for your favourite speaker</div>
               <div class="chat-input-wrap">
-                <input class="chat-input" id="chat-input" type="text" placeholder="You are a spectator — read only" disabled maxlength="500" autocomplete="off" />
+                <input class="chat-input" id="chat-input" type="text" placeholder="Waiting for stage…" disabled maxlength="500" autocomplete="off" />
                 <button class="chat-send" id="chat-send" disabled onclick="sendMessage()">
                   <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                 </button>
               </div>
             </div>
 
-            <!-- Info sidebar -->
             <div class="stage-sidebar">
               <div>
                 <div class="info-block-title">Stage Stats</div>
@@ -319,17 +359,22 @@
                 <div class="info-stat">Watching <span id="stat-spectators">0</span></div>
                 <div class="info-stat">Messages <span id="stat-messages">0</span></div>
               </div>
+              <div id="vote-bars-wrap" style="display:none">
+                <div class="info-block-title">Live Votes</div>
+                <div class="vote-bar-wrap" id="vote-bars"></div>
+              </div>
               <div>
                 <div class="info-block-title">Your Role</div>
                 <div style="font-size:13px;color:var(--text);letter-spacing:.04em;" id="your-role-label">—</div>
-                <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.7;" id="your-role-desc">Join the stage to see your role.</div>
+                <div style="font-size:10px;color:var(--muted);margin-top:6px;line-height:1.7;" id="your-role-desc">Join to see your role.</div>
               </div>
               <div>
                 <div class="info-block-title">How It Works</div>
                 <div style="font-size:10px;color:var(--muted);line-height:1.9;letter-spacing:.03em;">
-                  First 2 users → Speakers<br>
-                  Everyone else → Spectators<br>
-                  If a speaker leaves, a spectator is promoted automatically.
+                  First 2 → Speakers 🎙<br>
+                  Rest → Spectators 👁<br>
+                  Vote opens at 3 msgs.<br>
+                  Winner gets +5 rep 🏆
                 </div>
               </div>
             </div>
@@ -337,10 +382,10 @@
         </div>
       </div>
 
-      <!-- ===== PAGE: PROFILE ===== -->
+      <!-- PROFILE PAGE -->
       <div class="page" id="page-profile">
-        <div class="panel-title">User Profile</div>
-        <p class="panel-sub">Your identity on DIALEKT. Your name and role are set when you join.</p>
+        <div class="panel-title">My Profile</div>
+        <p class="panel-sub">Your permanent DIALEKT identity. Reputation is earned through debate wins and votes.</p>
         <div class="profile-hero">
           <div class="profile-avatar-lg">
             <div class="profile-avatar-ring"></div>
@@ -348,17 +393,39 @@
           </div>
           <div>
             <div class="profile-info-name" id="profile-name">Guest</div>
-            <div class="profile-info-handle" id="profile-handle">@— · Not yet joined</div>
-            <div class="profile-info-bio">Join the stage to activate your profile. Your role (speaker or spectator) will appear once you connect.</div>
+            <div class="profile-info-handle" id="profile-handle">Join a stage to activate your profile</div>
           </div>
         </div>
-        <div class="placeholder-grid">
-          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><div class="card-title">Edit Profile</div><div class="card-desc">Change display name, bio, avatar.</div><span class="card-tag">Coming Soon</span></div>
-          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="card-title">Reputation</div><div class="card-desc">Speaker score, spectator ratings.</div><span class="card-tag">Coming Soon</span></div>
+        <div class="profile-stats-grid">
+          <div class="profile-stat-box">
+            <span class="profile-stat-num" id="profile-rep">0</span>
+            <div class="profile-stat-label">Reputation</div>
+          </div>
+          <div class="profile-stat-box">
+            <span class="profile-stat-num" id="profile-debates">0</span>
+            <div class="profile-stat-label">Debates</div>
+          </div>
+          <div class="profile-stat-box">
+            <span class="profile-stat-num" id="profile-wins">0</span>
+            <div class="profile-stat-label">Wins 🏆</div>
+          </div>
         </div>
       </div>
 
-      <!-- ===== PAGE: SETTINGS ===== -->
+      <!-- LEADERBOARD PAGE -->
+      <div class="page" id="page-leaderboard">
+        <div class="panel-title">Leaderboard</div>
+        <p class="panel-sub">Top debaters ranked by reputation. Earn rep by winning votes and debates.</p>
+        <div id="lb-list">
+          <div class="empty-state">
+            <div class="empty-state-icon">🏆</div>
+            <div class="empty-state-title">No Data Yet</div>
+            <div class="empty-state-sub">Complete a debate to appear on the leaderboard.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PAGE -->
       <div class="page" id="page-settings">
         <div class="panel-title">Settings</div>
         <p class="panel-sub">Personalize DIALEKT. Theme changes apply instantly.</p>
@@ -373,63 +440,56 @@
         </div>
         <div class="settings-section">
           <div class="settings-label">Stage Preferences</div>
-          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Spectator mode by default</div><div class="settings-toggle-sub">Join all stages as a watcher.</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
-          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Show spectator count</div><div class="settings-toggle-sub">Display number of watchers on stage.</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
-          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Sound notifications</div><div class="settings-toggle-sub">Play a soft chime on new messages.</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Show spectator count</div><div class="settings-toggle-sub">Display watchers on the stage header.</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="settings-toggle-row"><div><div class="settings-toggle-label">Sound on new message</div><div class="settings-toggle-sub">Play a soft chime when a message arrives.</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
         </div>
       </div>
 
-      <!-- ===== PAGE: HISTORY ===== -->
+      <!-- HISTORY PAGE -->
       <div class="page" id="page-history">
         <div class="panel-title">History</div>
-        <p class="panel-sub">Past stages you've participated in or watched.</p>
-        <div class="empty-state"><div class="empty-state-icon">◎</div><div class="empty-state-title">No History Yet</div><div class="empty-state-sub">Once you join or spectate a stage, your history will appear here.</div></div>
+        <p class="panel-sub">Past stages and conversations are stored on the server.</p>
+        <div class="empty-state"><div class="empty-state-icon">◎</div><div class="empty-state-title">No History Yet</div><div class="empty-state-sub">Complete a debate to log it here.</div></div>
       </div>
 
-      <!-- ===== PAGE: TRENDING ===== -->
+      <!-- TRENDING PAGE -->
       <div class="page" id="page-trending">
         <div class="panel-title">Trending</div>
-        <p class="panel-sub">Most-watched conversations happening right now.</p>
+        <p class="panel-sub">Most active debate topics right now.</p>
         <div class="trend-item"><div class="trend-rank">01</div><div><div class="trend-name">#consciousness</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:80px"></div></div>
         <div class="trend-item"><div class="trend-rank">02</div><div><div class="trend-name">#language</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:60px"></div></div>
         <div class="trend-item"><div class="trend-rank">03</div><div><div class="trend-name">#design</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:44px"></div></div>
-        <div class="trend-item"><div class="trend-rank">04</div><div><div class="trend-name">#open-source</div><div class="trend-count">— active stages</div></div><div class="trend-bar" style="width:30px"></div></div>
-        <div style="padding:20px 0;opacity:.3;font-size:11px;letter-spacing:.1em;">Live data requires active stages on the server.</div>
       </div>
 
-      <!-- ===== PAGE: FIND USER ===== -->
+      <!-- FIND USER PAGE -->
       <div class="page" id="page-finduser">
         <div class="panel-title">Find User</div>
-        <p class="panel-sub">Search for people. Invite them to a stage or follow their conversations.</p>
-        <input class="search-bar" type="text" placeholder="Search by name or @handle..." />
+        <p class="panel-sub">Search for debaters on DIALEKT.</p>
+        <input class="search-bar" type="text" placeholder="Search by username..." />
         <div class="placeholder-grid">
-          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="card-title">Search by Handle</div><div class="card-desc">Instant lookup once backend accounts are connected.</div><span class="card-tag">Coming Soon</span></div>
-          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div><div class="card-title">Suggested People</div><div class="card-desc">Discover speakers with similar interests.</div><span class="card-tag">Coming Soon</span></div>
-          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="card-title">Send Stage Invite</div><div class="card-desc">Invite a user to join your stage as co-speaker.</div><span class="card-tag">Coming Soon</span></div>
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="card-title">Search Users</div><div class="card-desc">Find debaters by username.</div><span class="card-tag">Coming Soon</span></div>
+          <div class="placeholder-card"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div class="card-title">Suggested Debaters</div><div class="card-desc">People with high reputation scores.</div><span class="card-tag">Coming Soon</span></div>
         </div>
       </div>
 
-    </div><!-- /content -->
-  </div><!-- /app -->
+    </div>
+  </div>
 
   <script>
-    // ── Cursor ────────────────────────────────────
-    const cur = document.getElementById('cursor');
-    const ring = document.getElementById('cursor-ring');
+    // ── Cursor ─────────────────────────────────
+    const cur=document.getElementById('cursor'),ring=document.getElementById('cursor-ring');
     let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
-    (function animRing(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(animRing); })();
-    document.querySelectorAll('button,a,.nav-item,.placeholder-card,.theme-swatch,.trend-item,.toggle,.sidebar-toggle,.topbar-btn,.join-btn,.chat-send').forEach(el=>{
-      el.addEventListener('mouseenter',()=>{ cur.style.width='20px'; cur.style.height='20px'; ring.style.width='56px'; ring.style.height='56px'; });
-      el.addEventListener('mouseleave',()=>{ cur.style.width='12px'; cur.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; });
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+    (function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a);})();
+    document.querySelectorAll('button,a,.nav-item,.placeholder-card,.theme-swatch,.trend-item,.toggle,.sidebar-toggle,.vote-btn,.lb-row').forEach(el=>{
+      el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';ring.style.width='56px';ring.style.height='56px';});
+      el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px';ring.style.width='36px';ring.style.height='36px';});
     });
 
-    // ── Sidebar ───────────────────────────────────
-    const sidebar = document.getElementById('sidebar');
-    function toggleSidebar(){ sidebar.classList.toggle('expanded'); }
-
-    // ── Pages ─────────────────────────────────────
-    const pageMeta = { home:{label:'Stage',sub:'Live'}, profile:{label:'Profile',sub:'Your Identity'}, settings:{label:'Settings',sub:'Themes & Preferences'}, history:{label:'History',sub:'Past Stages'}, trending:{label:'Trending',sub:'Live Activity'}, finduser:{label:'Find User',sub:'Discover People'} };
+    // ── Sidebar & nav ──────────────────────────
+    const sidebar=document.getElementById('sidebar');
+    function toggleSidebar(){sidebar.classList.toggle('expanded');}
+    const pageMeta={home:{label:'Stage',sub:'Live'},profile:{label:'Profile',sub:'Your Identity'},leaderboard:{label:'Leaderboard',sub:'Top Debaters'},settings:{label:'Settings',sub:'Preferences'},history:{label:'History',sub:'Past Stages'},trending:{label:'Trending',sub:'Hot Topics'},finduser:{label:'Find User',sub:'Discover'}};
     function showPage(name){
       document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -438,9 +498,10 @@
       const m=pageMeta[name]||{};
       document.getElementById('topbar-label').textContent=m.label||name;
       document.getElementById('topbar-sub').textContent=m.sub||'';
+      if(name==='leaderboard') requestLeaderboard();
     }
 
-    // ── Themes ────────────────────────────────────
+    // ── Themes ─────────────────────────────────
     function setTheme(name,el){
       document.documentElement.removeAttribute('data-theme');
       if(name!=='default') document.documentElement.setAttribute('data-theme',name);
@@ -449,175 +510,259 @@
       localStorage.setItem('dialekt-theme',name);
     }
     const saved=localStorage.getItem('dialekt-theme');
-    if(saved&&saved!=='default'){ document.documentElement.setAttribute('data-theme',saved); const s=document.querySelector(`.theme-swatch[onclick*="${saved}"]`); if(s){ document.querySelectorAll('.theme-swatch').forEach(x=>x.classList.remove('active')); s.classList.add('active'); } }
+    if(saved&&saved!=='default'){document.documentElement.setAttribute('data-theme',saved);const s=document.querySelector(`.theme-swatch[onclick*="${saved}"]`);if(s){document.querySelectorAll('.theme-swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');}}
 
-    // ── Enter key on join ─────────────────────────
-    document.getElementById('name-input').addEventListener('keydown', e => { if(e.key==='Enter') joinStage(); });
-    document.getElementById('chat-input').addEventListener('keydown', e => { if(e.key==='Enter') sendMessage(); });
+    // ── Toast ──────────────────────────────────
+    let toastTimer;
+    function showToast(msg){
+      const t=document.getElementById('toast');
+      t.textContent=msg; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+    }
 
-    // ────────────────────────────────────────────────
-    //  WEBSOCKET — DIALEKT CORE
-    // ────────────────────────────────────────────────
-    let ws = null;
-    let myName = '';
-    let myRole = '';
-    let myId   = null;
-    let msgCount = 0;
+    // ── Username check ─────────────────────────
+    document.getElementById('name-input').addEventListener('input', function(){
+      const val = this.value.trim();
+      const msg = document.getElementById('returning-msg');
+      const stored = localStorage.getItem('dialekt-username');
+      if(val.length > 2){
+        if(stored && stored === val) msg.innerHTML = `<span>Welcome back, ${val}!</span> Your reputation is saved.`;
+        else msg.textContent = val.length > 2 ? 'New username — your profile will be created.' : '';
+      } else { msg.textContent=''; }
+    });
+
+    document.getElementById('name-input').addEventListener('keydown',e=>{if(e.key==='Enter')joinStage();});
+    document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+
+    // Pre-fill saved username
+    const savedName = localStorage.getItem('dialekt-username');
+    if(savedName){ document.getElementById('name-input').value = savedName; }
+
+    // ── WebSocket state ────────────────────────
+    let ws=null, myName='', myRole='', myId=null, msgCount=0;
+    let hasVoted=false, votingOpen=false;
+    let currentSpeakers=[];
 
     function joinStage(){
-      const nameVal = document.getElementById('name-input').value.trim();
-      if(!nameVal){ document.getElementById('name-input').focus(); return; }
-      myName = nameVal;
+      const nameVal=document.getElementById('name-input').value.trim();
+      if(!nameVal){document.getElementById('name-input').focus();return;}
+      myName=nameVal;
+      localStorage.setItem('dialekt-username', myName);
 
-      // Connect WebSocket
-      const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-      ws = new WebSocket(`${proto}://${location.host}`);
+      const proto=location.protocol==='https:'?'wss':'ws';
+      ws=new WebSocket(`${proto}://${location.host}`);
 
-      ws.onopen = () => {
-        ws.send(JSON.stringify({ type:'join', name: myName }));
-      };
-
-      ws.onmessage = (event) => {
-        const data = JSON.parse(event.data);
-        handleMessage(data);
-      };
-
-      ws.onclose = () => {
-        setConnStatus(false);
-        appendSystem('⚠ Disconnected from server. Refresh to reconnect.');
-      };
-
-      ws.onerror = () => {
-        setConnStatus(false);
-      };
+      ws.onopen=()=>ws.send(JSON.stringify({type:'join',name:myName}));
+      ws.onmessage=e=>handleMessage(JSON.parse(e.data));
+      ws.onclose=()=>{setConnStatus(false);appendSystem('⚠ Disconnected. Refresh to reconnect.');};
+      ws.onerror=()=>setConnStatus(false);
     }
 
     function handleMessage(data){
       switch(data.type){
-
         case 'joined':
         case 'promoted':
-          myRole = data.role;
-          myId   = data.id;
-          // Hide modal
-          document.getElementById('join-modal').style.display = 'none';
+          myRole=data.role; myId=data.id;
+          document.getElementById('join-modal').style.display='none';
           setConnStatus(true);
           updateRoleUI();
           appendSystem(data.message);
+          if(data.userData) updateProfileUI(data.userData);
           break;
-
-        case 'stage_info':
-          updateStageInfo(data);
-          break;
-
-        case 'message':
-          appendMessage(data);
-          msgCount++;
-          document.getElementById('stat-messages').textContent = msgCount;
-          break;
-
-        case 'system':
-          appendSystem(data.text);
-          break;
-
-        case 'error':
-          appendSystem('⚠ '+data.text);
-          break;
+        case 'stage_info': updateStageInfo(data); break;
+        case 'message': appendMessage(data); msgCount++; document.getElementById('stat-messages').textContent=msgCount; break;
+        case 'system': appendSystem(data.text); break;
+        case 'voting_open':
+          votingOpen=true; currentSpeakers=data.speakers;
+          openVotingUI(data.speakers); break;
+        case 'vote_update': updateVoteBars(data.votes); break;
+        case 'vote_cast': showToast(data.message); hasVoted=true; updateVoteButtons(); break;
+        case 'vote_result': showVoteResult(data); break;
+        case 'profile': updateProfileUI(data.userData); break;
+        case 'leaderboard': renderLeaderboard(data.users); break;
+        case 'error': showToast('⚠ '+data.text); break;
       }
     }
 
     function setConnStatus(live){
-      const dot   = document.getElementById('conn-dot');
-      const label = document.getElementById('conn-label');
-      if(live){ dot.classList.add('live'); label.textContent='Connected'; }
-      else     { dot.classList.remove('live'); label.textContent='Disconnected'; }
+      const dot=document.getElementById('conn-dot'),label=document.getElementById('conn-label');
+      if(live){dot.classList.add('live');label.textContent='Connected';}
+      else{dot.classList.remove('live');label.textContent='Disconnected';}
     }
 
     function updateRoleUI(){
-      const isSpeaker = myRole === 'speaker';
-      const input = document.getElementById('chat-input');
-      const send  = document.getElementById('chat-send');
-      const bar   = document.getElementById('spectator-bar');
-
-      input.disabled = !isSpeaker;
-      send.disabled  = !isSpeaker;
-      input.placeholder = isSpeaker ? 'Say something…' : 'You are a spectator — read only';
-      bar.style.display = isSpeaker ? 'none' : 'block';
-
-      document.getElementById('your-role-label').textContent = isSpeaker ? '🎙 Speaker' : '👁 Spectator';
-      document.getElementById('your-role-desc').textContent  = isSpeaker
-        ? 'You are on stage. Type and hit Enter to speak.'
-        : 'You are watching. If a speaker leaves, you may be promoted.';
-
-      // Update profile page
-      document.getElementById('profile-name').textContent   = myName;
-      document.getElementById('profile-handle').textContent = `@${myName.toLowerCase().replace(/\s+/g,'_')} · ${isSpeaker ? 'Speaker' : 'Spectator'}`;
-      document.getElementById('profile-initial').textContent = myName[0].toUpperCase();
+      const isSpeaker=myRole==='speaker';
+      const input=document.getElementById('chat-input'),send=document.getElementById('chat-send'),bar=document.getElementById('spectator-bar');
+      input.disabled=!isSpeaker; send.disabled=!isSpeaker;
+      input.placeholder=isSpeaker?'Say something on stage…':'You are a spectator — watch & vote';
+      bar.style.display=isSpeaker?'none':'block';
+      document.getElementById('your-role-label').textContent=isSpeaker?'🎙 Speaker':'👁 Spectator';
+      document.getElementById('your-role-desc').textContent=isSpeaker
+        ?'You are on stage. Type to speak. Click "End Debate" to tally votes.'
+        :'Watch live. Once voting opens, vote for your favourite speaker.';
+      if(isSpeaker) document.getElementById('end-debate-btn').style.display='block';
     }
 
     function updateStageInfo(data){
-      // Speaker chips
-      const speakers = data.speakers || [];
-      const s1 = speakers[0];
-      const s2 = speakers[1];
-      const chip1 = document.getElementById('chip-1');
-      const chip2 = document.getElementById('chip-2');
-      document.getElementById('chip-1-name').textContent = s1 ? s1.name : 'Empty';
-      document.getElementById('chip-2-name').textContent = s2 ? s2.name : 'Empty';
-      chip1.classList.toggle('active', !!s1);
-      chip2.classList.toggle('active', !!s2);
-
-      // Stats
-      document.getElementById('stat-speakers').textContent   = data.speakerCount   || 0;
-      document.getElementById('stat-spectators').textContent = data.spectatorCount || 0;
-      document.getElementById('spectator-count').textContent = data.spectatorCount || 0;
-
-      // Load history
-      if(data.history && data.history.length > 0){
-        document.getElementById('stage-empty').style.display = 'none';
-        data.history.forEach(m => appendMessage(m, true));
-        msgCount = data.history.length;
-        document.getElementById('stat-messages').textContent = msgCount;
+      const speakers=data.speakers||[];
+      const s1=speakers[0],s2=speakers[1];
+      const chip1=document.getElementById('chip-1'),chip2=document.getElementById('chip-2');
+      document.getElementById('chip-1-name').textContent=s1?s1.name:'Empty';
+      document.getElementById('chip-2-name').textContent=s2?s2.name:'Empty';
+      document.getElementById('chip-1-rep').textContent=s1?`★${s1.reputation}`:'';
+      document.getElementById('chip-2-rep').textContent=s2?`★${s2.reputation}`:'';
+      chip1.classList.toggle('active',!!s1); chip2.classList.toggle('active',!!s2);
+      document.getElementById('stat-speakers').textContent=data.speakerCount||0;
+      document.getElementById('stat-spectators').textContent=data.spectatorCount||0;
+      document.getElementById('spectator-count').textContent=data.spectatorCount||0;
+      currentSpeakers=data.speakers||[];
+      if(data.votingOpen && !votingOpen){votingOpen=true;openVotingUI(data.speakers);}
+      if(data.votes) updateVoteBars(data.votes);
+      if(data.history&&data.history.length>0){
+        document.getElementById('stage-empty').style.display='none';
+        data.history.forEach(m=>appendMessage(m,true));
+        msgCount=data.history.length;
+        document.getElementById('stat-messages').textContent=msgCount;
       }
     }
 
-    function appendMessage(data, noScroll=false){
-      document.getElementById('stage-empty').style.display = 'none';
-      const container = document.getElementById('chat-messages');
-      const isMe = data.id === myId;
-      const div = document.createElement('div');
-      div.className = `msg ${isMe ? 'right' : 'left'}`;
-      div.innerHTML = `
-        <div class="msg-meta">${data.from} · ${data.time}</div>
-        <div class="msg-bubble">${escHtml(data.text)}</div>
-      `;
+    function openVotingUI(speakers){
+      const panel=document.getElementById('voting-panel');
+      const btns=document.getElementById('vote-buttons');
+      panel.classList.add('open');
+      document.getElementById('vote-bars-wrap').style.display='block';
+      btns.innerHTML='';
+      speakers.forEach(s=>{
+        const btn=document.createElement('button');
+        btn.className='vote-btn'; btn.textContent=`Vote ${s.name}`;
+        btn.dataset.id=s.id;
+        btn.onclick=()=>castVote(s.id);
+        btns.appendChild(btn);
+      });
+      updateVoteButtons();
+      // Init bars
+      const barWrap={};
+      speakers.forEach(s=>{barWrap[s.id]=0;});
+      updateVoteBars(barWrap);
+    }
+
+    function updateVoteButtons(){
+      document.querySelectorAll('.vote-btn').forEach(btn=>{
+        btn.disabled=hasVoted;
+        if(hasVoted) btn.classList.add('voted');
+      });
+    }
+
+    function updateVoteBars(votes){
+      const barsEl=document.getElementById('vote-bars');
+      barsEl.innerHTML='';
+      const total=Object.values(votes).reduce((a,b)=>a+b,0)||1;
+      currentSpeakers.forEach(s=>{
+        const count=votes[s.id]||0;
+        const pct=Math.round((count/total)*100);
+        barsEl.innerHTML+=`
+          <div class="vote-bar-row">
+            <div class="vote-bar-name">${escHtml(s.name)}</div>
+            <div class="vote-bar-track"><div class="vote-bar-fill" style="width:${pct}%"></div></div>
+            <div class="vote-bar-num">${count}</div>
+          </div>`;
+      });
+      const totalVotes=Object.values(votes).reduce((a,b)=>a+b,0);
+      document.getElementById('vote-count-display').textContent=`${totalVotes} vote${totalVotes!==1?'s':''}`;
+    }
+
+    function castVote(targetId){
+      if(!ws||hasVoted) return;
+      ws.send(JSON.stringify({type:'vote',targetId}));
+    }
+
+    function endDebate(){
+      if(!ws) return;
+      ws.send(JSON.stringify({type:'end_debate'}));
+    }
+
+    function showVoteResult(data){
+      votingOpen=false;
+      document.getElementById('voting-panel').classList.remove('open');
+      if(data.winner){
+        const banner=document.getElementById('winner-banner');
+        banner.textContent=`🏆 ${data.winner} wins the debate!`;
+        banner.style.display='block';
+        setTimeout(()=>banner.style.display='none', 5000);
+      }
+      // Refresh profile
+      if(ws) ws.send(JSON.stringify({type:'get_profile',name:myName}));
+    }
+
+    function requestLeaderboard(){
+      if(ws&&ws.readyState===1) ws.send(JSON.stringify({type:'get_leaderboard'}));
+      else{
+        // If not connected, show empty
+        document.getElementById('lb-list').innerHTML=`<div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-title">Join a stage first</div><div class="empty-state-sub">Connect to the stage to load leaderboard data.</div></div>`;
+      }
+    }
+
+    function renderLeaderboard(users){
+      const el=document.getElementById('lb-list');
+      if(!users||users.length===0){
+        el.innerHTML=`<div class="empty-state"><div class="empty-state-icon">🏆</div><div class="empty-state-title">No Data Yet</div><div class="empty-state-sub">Complete a debate to appear here.</div></div>`;
+        return;
+      }
+      el.innerHTML=users.map((u,i)=>`
+        <div class="lb-row">
+          <div class="lb-rank ${i<3?'top':''}">${String(i+1).padStart(2,'0')}</div>
+          <div>
+            <div class="lb-name">${escHtml(u.username)}</div>
+            <div class="lb-wins">${u.wins} win${u.wins!==1?'s':''} · ${u.debates} debate${u.debates!==1?'s':''}</div>
+          </div>
+          <div class="lb-rep">★${u.reputation}</div>
+        </div>`).join('');
+    }
+
+    function updateProfileUI(userData){
+      if(!userData) return;
+      document.getElementById('profile-name').textContent=userData.username;
+      document.getElementById('profile-handle').textContent=`@${userData.username.toLowerCase().replace(/\s+/g,'_')} · DIALEKT member`;
+      document.getElementById('profile-initial').textContent=userData.username[0].toUpperCase();
+      document.getElementById('profile-rep').textContent=userData.reputation||0;
+      document.getElementById('profile-debates').textContent=userData.debates||0;
+      document.getElementById('profile-wins').textContent=userData.wins||0;
+    }
+
+    function appendMessage(data,noScroll=false){
+      document.getElementById('stage-empty').style.display='none';
+      const container=document.getElementById('chat-messages');
+      const isMe=data.id===myId;
+      const div=document.createElement('div');
+      div.className=`msg ${isMe?'right':'left'}`;
+      div.innerHTML=`<div class="msg-meta">${escHtml(data.from)} · ${data.time}</div><div class="msg-bubble">${escHtml(data.text)}</div>`;
       container.appendChild(div);
-      if(!noScroll) container.scrollTop = container.scrollHeight;
+      if(!noScroll) container.scrollTop=container.scrollHeight;
     }
 
     function appendSystem(text){
-      const container = document.getElementById('chat-messages');
-      const div = document.createElement('div');
-      div.className = 'msg system-msg';
-      div.innerHTML = `<div class="msg-bubble">${escHtml(text)}</div>`;
+      const container=document.getElementById('chat-messages');
+      const div=document.createElement('div');
+      div.className='msg system-msg';
+      div.innerHTML=`<div class="msg-bubble">${escHtml(text)}</div>`;
       container.appendChild(div);
-      container.scrollTop = container.scrollHeight;
+      container.scrollTop=container.scrollHeight;
     }
 
     function sendMessage(){
-      const input = document.getElementById('chat-input');
-      const text  = input.value.trim();
-      if(!text || !ws || myRole !== 'speaker') return;
-      ws.send(JSON.stringify({ type:'message', text }));
-      input.value = '';
+      const input=document.getElementById('chat-input');
+      const text=input.value.trim();
+      if(!text||!ws||myRole!=='speaker') return;
+      ws.send(JSON.stringify({type:'message',text}));
+      input.value='';
     }
 
     function escHtml(str){
-      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    // Keep-alive ping every 25s
-    setInterval(()=>{ if(ws && ws.readyState===1) ws.send(JSON.stringify({type:'ping'})); }, 25000);
+    setInterval(()=>{if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'ping'}));},25000);
   </script>
 </body>
 </html>
